@@ -1,56 +1,63 @@
 <template>
-  <div class="min-h-screen flex">
+  <div class="min-h-screen flex bg-[#f5f7fb]">
     <!-- Left panel -->
-    <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary-800 via-primary-700 to-blue-800 flex-col justify-between p-12">
+    <div class="relative hidden lg:flex lg:w-[54%] overflow-hidden bg-gradient-to-br from-primary-900 via-primary-700 to-[#285f91] flex-col justify-between p-12 xl:p-16">
+      <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full border-[36px] border-white/10"></div>
+      <div class="absolute bottom-24 -left-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl"></div>
       <div>
         <div class="flex items-center gap-3 mb-14">
-          <div class="w-10 h-10 rounded-xl bg-accent flex items-center justify-center font-display font-bold text-white text-lg">A</div>
+          <div class="w-11 h-11 rounded-2xl bg-accent shadow-lg shadow-black/15 flex items-center justify-center font-display font-bold text-white text-lg">A</div>
           <div>
             <div class="font-display text-white text-xl font-bold">ARMS</div>
             <div class="text-white/50 text-xs tracking-wider">Automated Rental Management System</div>
           </div>
         </div>
-        <h1 class="text-white font-display text-4xl font-bold leading-tight mb-5">
-          Manage your<br/>properties<br/>smarter.
+        <div class="relative z-10 max-w-xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/80 mb-6"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Your property operations, in one place</div>
+        <h1 class="text-white font-display text-5xl font-bold tracking-tight leading-[1.12] mb-6">
+          Confident property<br/>management, every day.
         </h1>
-        <p class="text-white/60 text-base leading-relaxed max-w-sm">
-          Track tenants, collect rent, monitor water billing, handle maintenance, and generate reports — all in one place.
+        <p class="text-white/65 text-base leading-relaxed max-w-md">
+          Stay on top of tenants, payments, water billing, maintenance, and reporting from one calm, reliable workspace.
         </p>
+        </div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="text-xl font-display font-bold text-white">Multi-Role</div>
-          <div class="text-white/50 text-sm mt-1">Admin → Landlord → Caretaker</div>
+      <div class="relative z-10 grid grid-cols-2 gap-3 max-w-xl">
+        <div class="border border-white/10 bg-white/[.09] backdrop-blur-sm rounded-2xl p-4">
+          <div class="text-xl font-display font-bold text-white">Multi-role</div>
+          <div class="text-white/55 text-sm mt-1">Admin, landlord & caretaker</div>
         </div>
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="text-xl font-display font-bold text-white">PDF Reports</div>
-          <div class="text-white/50 text-sm mt-1">Receipts & full reports</div>
+        <div class="border border-white/10 bg-white/[.09] backdrop-blur-sm rounded-2xl p-4">
+          <div class="text-xl font-display font-bold text-white">Reports</div>
+          <div class="text-white/55 text-sm mt-1">Receipts and clear records</div>
         </div>
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="text-xl font-display font-bold text-white">KSh 500/day</div>
-          <div class="text-white/50 text-sm mt-1">Auto late payment penalty</div>
+        <div class="border border-white/10 bg-white/[.09] backdrop-blur-sm rounded-2xl p-4">
+          <div class="text-xl font-display font-bold text-white">Payments</div>
+          <div class="text-white/55 text-sm mt-1">Collections at a glance</div>
         </div>
-        <div class="bg-white/10 rounded-xl p-4">
-          <div class="text-xl font-display font-bold text-white">Unit Types</div>
-          <div class="text-white/50 text-sm mt-1">Flexible pricing per type</div>
+        <div class="border border-white/10 bg-white/[.09] backdrop-blur-sm rounded-2xl p-4">
+          <div class="text-xl font-display font-bold text-white">Operations</div>
+          <div class="text-white/55 text-sm mt-1">Maintenance made visible</div>
         </div>
       </div>
     </div>
 
     <!-- Right login panel -->
-    <div class="flex-1 flex items-center justify-center p-8 bg-slate-50">
+    <div class="flex-1 flex items-center justify-center p-6 sm:p-10 bg-[#f8fafc]">
       <div class="w-full max-w-md">
         <div class="flex items-center gap-2 mb-8 lg:hidden">
           <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-bold text-white">A</div>
           <span class="font-display font-bold text-primary text-lg">ARMS</span>
         </div>
 
-        <h2 class="font-display text-2xl font-bold text-primary mb-1">Welcome back</h2>
-        <p class="text-slate-500 text-sm mb-8">Sign in to manage your properties</p>
+        <div class="mb-8">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-primary mb-2">Welcome back</h2>
+          <p class="text-slate-500 text-sm">Sign in to your property management workspace.</p>
+        </div>
 
         <div v-if="error" class="alert-error mb-5 text-sm">{{ error }}</div>
 
-        <form @submit.prevent="handleLogin" class="space-y-4">
+        <form @submit.prevent="handleLogin" class="card-elevated space-y-4 p-6 sm:p-7">
           <div>
             <label class="form-label">Email Address</label>
             <input v-model="form.email" type="email" class="form-input" placeholder="your@email.com" required autocomplete="email" />
@@ -74,7 +81,7 @@
         </form>
 
         <!-- Demo credentials -->
-        <div class="mt-8 bg-white rounded-2xl border border-slate-200 shadow-card p-4">
+        <div class="mt-6 bg-white rounded-2xl border border-slate-200/80 shadow-card p-4">
           <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Demo Accounts — Click to fill</div>
           <div class="space-y-2">
             <button v-for="c in demos" :key="c.role" @click="fillDemo(c)"
